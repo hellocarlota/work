@@ -11,7 +11,9 @@
 <meta property="og:type" content="website" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://hellocarlota.github.io/work/og-preview.jpg" />
-<link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&display=swap" rel="stylesheet"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Bricolage+Grotesque:opsz,wght@12..96,700&display=swap" rel="stylesheet"/>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -33,6 +35,8 @@
     --bg: #EDEAE3;
     --text: #111;
     --orange: #F04E0C;
+    --pink: #F96DD9;
+    --display: 'Bricolage Grotesque', var(--sf);
     --muted: #555;
     --card-radius: 16px;
     --max-w: 1196px;
@@ -55,7 +59,7 @@
   }
 
   .hero h1 {
-    font-family: var(--sf);
+    font-family: var(--display);
     font-weight: 700;
     font-size: clamp(36px, 5.5vw, 60px);
     line-height: 1.08;
@@ -64,7 +68,6 @@
     margin-bottom: 24px;
   }
 
-  .hero h1 span { color: var(--orange); }
 
   .hero p {
     font-family: var(--mono);
@@ -235,7 +238,10 @@
 
 <div id="work-page">
 <section class="hero">
-  <h1><span><a href="#" onclick="showAbout(event)">Carlota</a></span> here,<br>designing products for growth,<br>one remote day at a time.</h1>
+  <h1><a class="hand-btn" href="#" onclick="showAbout(event)">
+      <svg viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M236 88 C186 98 84 98 40 74 C6 54 22 22 88 13 C170 2 262 8 288 30 C305 46 292 70 262 84"/></svg>
+      <span>Carlota</span>
+    </a> here,<br>designing products for growth,<br>one remote day at a time.</h1>
   <p>Currently design at <a href="https://neuraltrust.ai/" target="_blank" rel="noopener">Neuraltrust</a>. Previously at <a href="https://remote.com/" target="_blank" rel="noopener">Remote</a>, <a href="https://pitch.com/" target="_blank" rel="noopener">Pitch</a> and <a href="https://typeform.com/" target="_blank" rel="noopener">Typeform</a>.</p>
 </section>
 
@@ -389,24 +395,51 @@
   }
   .about-back:hover { opacity: 0.7; }
 
-  .hero h1 span a {
-    color: var(--orange);
-    text-decoration: none;
-    transition: opacity 0.2s;
+
+
+  /* ── Hand-drawn "Carlota" button ── */
+  .hand-btn {
+    position: relative; display: inline-block; padding: .06em .36em; margin-inline: -.04em .02em;
+    color: var(--pink); text-decoration: none; white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
   }
-  .hero h1 span a::after {
-    content: ' ↗';
-    font-size: 0.5em;
-    vertical-align: super;
-    font-family: var(--sf);
+  .hand-btn > span { position: relative; display: inline-block; transition: transform .3s cubic-bezier(.34,1.56,.64,1); }
+  .hand-btn svg {
+    position: absolute; inset: -14% -3%; width: 106%; height: 128%;
+    overflow: visible; pointer-events: none;
   }
-  .hero h1 span a:hover { opacity: 0.75; }
+  .hand-btn path {
+    fill: none; stroke: var(--pink); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+    stroke-dasharray: 1; stroke-dashoffset: 1;
+    filter: url(#crayon);
+  }
+  .hand-btn.is-drawn path { animation: hb-draw .95s cubic-bezier(.6,.05,.3,1) .2s forwards; }
+  .hand-btn.is-drawn.redraw path { animation: hb-redraw .75s cubic-bezier(.6,.05,.3,1) forwards; }
+  @keyframes hb-draw   { to   { stroke-dashoffset: 0; } }
+  @keyframes hb-redraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  .hand-btn:hover > span, .hand-btn:focus-visible > span { transform: scale(1.05) rotate(-1.5deg); }
+  .hand-btn:active > span { transform: scale(.97); }
+  .hand-btn:focus-visible { outline: none; }
+  .hand-btn:focus-visible path { stroke-width: 7; }
+  @media (prefers-reduced-motion: reduce) {
+    .hand-btn path { stroke-dashoffset: 0; animation: none !important; }
+    .hand-btn > span { transition: none; }
+  }
 
   @media (max-width: 720px) {
     .about-top { grid-template-columns: 1fr; }
     .about-photos { grid-template-columns: 1fr; }
   }
 </style>
+
+<!-- crayon texture for the hand-drawn circle -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="crayon" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency=".012 .02" numOctaves="2" seed="4" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
 
 <script>
   const workPage  = document.getElementById('work-page');
@@ -425,6 +458,22 @@
     workPage.style.display  = 'block';
     window.scrollTo({ top: 0 });
   }
+
+  // Hand-drawn circle: draws when visible, redraws on hover/focus
+  document.querySelectorAll('.hand-btn').forEach(btn => {
+    if (!('IntersectionObserver' in window)) { btn.classList.add('is-drawn'); return; }
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { btn.classList.add('is-drawn'); io.disconnect(); }
+    }, { threshold: .6 });
+    io.observe(btn);
+    const replay = () => {
+      if (!btn.classList.contains('is-drawn') || btn.classList.contains('redraw')) return;
+      btn.classList.add('redraw');
+      btn.querySelector('path').addEventListener('animationend', () => btn.classList.remove('redraw'), { once: true });
+    };
+    btn.addEventListener('mouseenter', replay);
+    btn.addEventListener('focus', replay);
+  });
 </script>
 
 </body>
