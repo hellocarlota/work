@@ -52,13 +52,26 @@
   .hero h1 {
     font-family: var(--display);
     font-weight: 700;
-    font-size: clamp(36px, 5.5vw, 60px);
-    line-height: 1.08;
+    font-size: clamp(32px, 5vw, 60px);
+    line-height: 1.1;
+    text-align: center;
+    max-width: 900px;
+    margin-inline: auto;
+    text-wrap: balance;
     letter-spacing: -1.5px;
     color: var(--text);
     margin-bottom: 24px;
   }
 
+
+  .hero h1 a.h-link {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: .05em;
+    text-underline-offset: .14em;
+    transition: color .2s;
+  }
+  .hero h1 a.h-link:hover { color: var(--pink); }
 
   .hero p {
     font-family: var(--mono);
@@ -233,8 +246,7 @@
   <h1><a class="hand-btn" href="#" onclick="showAbout(event)">
       <svg viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M236 88 C186 98 84 98 40 74 C6 54 22 22 88 13 C170 2 262 8 288 30 C305 46 292 70 262 84"/></svg>
       <span>Carlota</span>
-    </a> here,<br>designing products for growth,<br>one remote day at a time.</h1>
-  <p>Currently design at <a href="https://neuraltrust.ai/" target="_blank" rel="noopener">Neuraltrust</a>. Previously at <a href="https://remote.com/" target="_blank" rel="noopener">Remote</a>, <a href="https://pitch.com/" target="_blank" rel="noopener">Pitch</a> and <a href="https://typeform.com/" target="_blank" rel="noopener">Typeform</a>.</p>
+    </a> here, currently design at <a class="h-link" href="https://neuraltrust.ai/" target="_blank" rel="noopener">Neuraltrust</a>. Previously at <a class="h-link" href="https://remote.com/" target="_blank" rel="noopener">Remote</a>, <a class="h-link" href="https://pitch.com/" target="_blank" rel="noopener">Pitch</a> and <a class="h-link" href="https://typeform.com/" target="_blank" rel="noopener">Typeform</a>.</h1>
 </section>
 
 <section class="projects">
