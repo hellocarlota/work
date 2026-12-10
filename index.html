@@ -414,12 +414,12 @@
 <!-- ── ABOUT PAGE ── -->
 <div id="about-page" style="display:none;">
   <section class="about-content">
+    <a href="#" class="about-arrow" onclick="showWork(event)" aria-label="Back to work"><svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><filter id="arrow-b" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="5" result="n1"/><feDisplacementMap in="SourceGraphic" in2="n1" scale="4" result="d1"/><feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="2" seed="2" result="n2"/><feDisplacementMap in="d1" in2="n2" scale="2.8"/></filter></defs><g filter="url(#arrow-b)" fill="none" stroke="#ABABAB" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M172 99 C140 102 96 97 30 100"/><path d="M80 52 C62 70 44 88 30 100 C46 112 64 130 80 148"/></g></svg></a>
 
     <div class="about-top">
       <div class="about-left">
         <div class="about-hi">Hi</div>
-        <a href="#" class="about-back" onclick="showWork(event)">Back to work</a>
-      </div>
+              </div>
       <div class="about-col">
         <p class="about-text">I've led products across growth stages—driving redesigns at Typeform during its product–market fit phase, rebuilding the product from scratch at Neuraltrust, and implementing growth loops at Pitch.</p>
       </div>
@@ -555,6 +555,29 @@
   /* no card movement on hover; collage cut off more at the bottom */
   .board{top:calc(var(--t) + clamp(28px,4vw,60px))}
   @media(hover:hover){.board:hover{transform:rotate(var(--r))!important;animation:none!important}}
+
+  /* collage centred on screen (symmetrical bleed left/right) */
+  @media(min-width:701px){
+    .board:nth-child(1){--l:-1%;--w:31%}
+    .board:nth-child(2){--l:24.5%;--w:30%}
+    .board:nth-child(3){--l:46%;--w:29%}
+    .board:nth-child(4){--l:69.5%;--w:31.5%}
+  }
+
+  /* back arrow: same spot as the flower on the work page */
+  .about-content{position:relative}
+  .about-arrow{--hw:clamp(96px,9.6vw,134px);position:absolute;left:calc(var(--pad) - var(--hw) * .09);top:clamp(24px,4.5vw,64px);width:var(--hw);display:block;line-height:0;transition:transform .25s ease}
+  .about-arrow svg{width:100%;height:auto;display:block}
+  .about-arrow:hover{transform:translateX(-6px)}
+  .about-arrow:focus-visible{outline:2px solid var(--pink);outline-offset:4px}
+  @media(min-width:761px){
+    .about-arrow{--hl:calc((100vw - min(100vw, var(--max-w))) / 2);
+      left:max(calc(8px - var(--hl)), calc((100vw - min(100vw - 2*var(--pad), 900px)) / 4 + 12px - var(--hw) / 2 - var(--hl)))}
+  }
+  @media(min-width:761px){.about-left{padding-left:calc(var(--hw,134px) * .5)}.about-content{--hw:clamp(96px,9.6vw,134px)}}
+  @media(min-width:761px) and (max-width:1250px){.about-left{padding-left:calc(var(--hw,134px) * .5 + 44px)}}
+  @media(max-width:760px){.about-arrow{position:static;width:96px;margin:0 0 20px}}
+  @media(prefers-reduced-motion:reduce){.about-arrow{transition:none}}
 </style>
 
 <!-- crayon texture for the hand-drawn circle -->
