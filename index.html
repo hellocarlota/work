@@ -49,15 +49,15 @@
     padding: clamp(48px, 8vw, 100px) var(--pad) clamp(60px, 10vw, 120px);
   }
 
-  /* Greyhound-head logo, pinned to the left edge (aligned with the cards) */
+  /* Flower doodle logo, pinned to the left edge (aligned with the cards) */
   .hero { position: relative; }
   .hound-logo {
-    --hw: clamp(72px, 9.5vw, 128px);
-    position: absolute; left: calc(var(--pad) - var(--hw) * .165); top: clamp(48px, 8vw, 100px);
+    --hw: clamp(96px, 9.6vw, 134px);
+    position: absolute; left: calc(var(--pad) - var(--hw) * .09); top: clamp(24px, 4.5vw, 64px);
     width: var(--hw); height: auto; color: var(--text);
   }
   @media (max-width: 760px) {
-    .hound-logo { position: static; display: block; width: 76px; margin: 0 auto 20px; }
+    .hound-logo { position: static; display: block; width: 124px; margin: 0 auto 4px; }
     .hero h1 { text-align: center; }
   }
 
@@ -133,7 +133,7 @@
   .card-thumb {
     width: 100%;
     height: 500px;
-    border-radius: var(--card-radius);
+    border-radius: 0;
     overflow: hidden;
     position: relative;
     transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94),
@@ -171,7 +171,7 @@
     background: linear-gradient(160deg, #7B5EA7 0%, #3B2467 40%, #0D0520 100%);
   }
   .thumb-neuraltrust {
-    background: #0A0A0A;
+    background: #FF8A3D;
   }
   .logo-neuraltrust { width: 110px; height: auto; display: block; }
 
@@ -248,13 +248,135 @@
   }
 
   footer a { color: var(--pink); text-decoration: underline; text-underline-offset: 3px; }
+
+  /* text inside thumbnails */
+  .card-thumb .card-label,.card-thumb .card-title{position:absolute;left:20px;right:20px;color:#111;z-index:2}
+  .card-thumb .card-label{top:20px;font-size:14px;font-weight:500}
+  .card-thumb .card-title{bottom:20px;font-family:var(--sf);font-weight:700;font-size:clamp(21px,1.9vw,26px);line-height:1.1;letter-spacing:-.02em}
+  .card:hover .card-label,.card:hover .card-title{opacity:1}
+
+  /* ── BOARD THUMBNAILS (studia-style collage) ── */
+  .projects{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:28px!important}
+  @media(max-width:700px){.projects{grid-template-columns:1fr!important;gap:22px!important}}
+  .board-art{position:relative;aspect-ratio:16/10;border-radius:28px;overflow:hidden;
+    background:linear-gradient(to top,rgba(249,109,217,.16),rgba(249,109,217,0) 24%),#FBFBFA;
+    box-shadow:0 22px 44px -18px rgba(0,0,0,.22),0 2px 6px rgba(0,0,0,.05);
+    transition:transform .4s cubic-bezier(.25,.46,.45,.94),box-shadow .4s}
+  .board:hover .board-art{transform:translateY(-4px) rotate(-.4deg);box-shadow:0 30px 54px -18px rgba(0,0,0,.26),0 2px 6px rgba(0,0,0,.05)}
+  .b-img{position:absolute;display:block;transform:rotate(var(--r,0deg));transition:transform .45s cubic-bezier(.3,1.4,.5,1);
+    background:#fff;box-shadow:0 8px 18px -6px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.05);border-radius:4px}
+  .b-img>img{display:block;width:100%;height:auto;border-radius:4px}
+  .board:hover .b-img:nth-child(odd){transform:rotate(calc(var(--r)*1.5)) translateY(-4px)}
+  .board:hover .b-img:nth-child(even){transform:rotate(calc(var(--r)*.4)) translateY(3px)}
+  .b-scribble{position:absolute;left:-14%;top:-18%;width:128%;height:136%;fill:none;stroke:var(--pink);stroke-width:2.6;stroke-linecap:round;vector-effect:non-scaling-stroke;pointer-events:none}
+  .b-scribble path{vector-effect:non-scaling-stroke}
+  .b-pencil{position:absolute;right:-6%;top:-26%;width:9%;min-width:18px;fill:var(--pink);transform:rotate(8deg)}
+  .b-spiral{position:absolute;right:22px;top:20px;width:44px;fill:none;stroke:var(--pink);stroke-width:2.4;stroke-linecap:round}
+  .b-wave{position:absolute;right:26px;bottom:26px;width:84px;fill:none;stroke:var(--pink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .board .card-label,.board .card-title{position:absolute;left:24px;z-index:20;color:#111}
+  .board .card-label{top:22px;font-size:14px;font-weight:500}
+  .board .card-title{bottom:22px;max-width:56%;font-family:var(--sf);font-weight:700;font-size:clamp(20px,2vw,26px);line-height:1.1;letter-spacing:-.02em}
+  .board:hover .card-label,.board:hover .card-title{opacity:1}
+  @media(prefers-reduced-motion:reduce){.b-img,.board-art{transition:none}}
+
+  .b-scribble{left:-16%;top:-30%;width:132%;height:160%}
+  .board .card-title{max-width:62%}
+
+  .b-scribble{left:-12%;top:-26%;width:124%;height:152%}
+  /* soft pink glow at the bottom of the page */
+  html::after{content:"";position:fixed;left:0;right:0;bottom:0;height:34vh;pointer-events:none;z-index:-1;
+    background:linear-gradient(to top,rgba(249,109,217,.34) 0%,rgba(249,109,217,.14) 38%,rgba(249,109,217,0) 100%)}
+
+  .board .b-img{left:25%!important;top:17%!important;width:50%!important}
+  .b-scribble{left:-7%;top:-18%;width:114%;height:136%;stroke-width:2.2}
+  .board .card-title{max-width:70%}
+  html::after{background:linear-gradient(to top,rgba(249,109,217,.24) 0%,rgba(249,109,217,.09) 40%,rgba(249,109,217,0) 100%)}
+  footer a{color:#C4249E}
+
+  @media(max-width:700px){.board-art{aspect-ratio:1/.95}.board .b-img{top:19%!important;width:56%!important;left:22%!important}.board .card-title{max-width:88%}.b-wave{display:none}}
+
+  .board-art{background:#fff!important;box-shadow:none!important}
+  .board:hover .board-art{box-shadow:none!important;transform:translateY(-4px)}
+  .board-art>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  @media(max-width:700px){.board-art{aspect-ratio:16/10!important}}
+
+  /* ── COLLAGE AT THE BOTTOM (cut off, piled up) ── */
+  html{overflow-x:clip}
+  .projects{display:block!important;position:relative;width:100vw;max-width:none!important;margin:0 0 0 calc(50% - 50vw)!important;
+    padding:0!important;height:clamp(300px,30vw,470px);overflow:hidden}
+  .board{position:absolute;display:block;left:var(--l);top:var(--t);width:var(--w);z-index:var(--z);
+    transform:rotate(var(--r));transform-origin:50% 100%;transition:transform .45s cubic-bezier(.25,.8,.3,1)}
+  .board:nth-child(1){--l:3%;--t:70px;--w:33%;--r:-3deg;--z:1}
+  .board:nth-child(2){--l:27%;--t:22px;--w:33%;--r:3deg;--z:2}
+  .board:nth-child(3){--l:51%;--t:78px;--w:31%;--r:-2deg;--z:3}
+  .board:nth-child(4){--l:71%;--t:36px;--w:33%;--r:4deg;--z:4}
+  .board:hover{transform:translateY(-22px) rotate(0deg);z-index:10}
+  .board-art,.board:hover .board-art{border-radius:0!important;box-shadow:none!important;transform:none!important}
+  .board-art{aspect-ratio:16/10!important}
+  @media(max-width:700px){
+    .projects{height:420px}
+    .board:nth-child(1){--l:-14%;--t:90px;--w:64%;--r:-4deg}
+    .board:nth-child(2){--l:18%;--t:24px;--w:64%;--r:3deg}
+    .board:nth-child(3){--l:44%;--t:96px;--w:64%;--r:-3deg}
+    .board:nth-child(4){--l:64%;--t:46px;--w:62%;--r:4deg}
+  }
+  @media(prefers-reduced-motion:reduce){.board{transition:none}}
+
+  #work-page{display:flex;flex-direction:column;min-height:100vh}
+  #work-page .hero{order:0;width:100%}
+  #work-page footer{order:1;width:100%;margin-top:clamp(20px,4vw,48px)}
+  #work-page .projects{order:2;margin-top:auto!important;flex:none}
+
+  /* ── HOVER: neon fill → sticker logo → little wiggle ── */
+  .board-art{overflow:hidden}
+  .b-fill{position:absolute;inset:0;background:var(--c);clip-path:inset(100% 0 0 0);transition:clip-path .38s cubic-bezier(.65,0,.25,1);display:block;pointer-events:none}
+  .b-fill img{position:absolute;left:50%;top:50%;height:230%;width:auto;max-width:none;transform:translate(-50%,-50%) scale(.3) rotate(-24deg);opacity:0;
+    transition:transform .5s cubic-bezier(.3,1.7,.5,1) .22s,opacity .15s .22s}
+  @media(hover:hover){
+    .board:hover{transform:translateY(-22px) rotate(-.6deg);animation:b-wiggle .8s ease .2s both}
+    .board:hover .b-fill{clip-path:inset(0 0 0 0)}
+    .board:hover .b-fill img{transform:translate(-50%,-50%) scale(1) rotate(0deg);opacity:1}
+  }
+  .board:focus-visible .b-fill{clip-path:inset(0)}
+  .board:focus-visible .b-fill img{transform:translate(-50%,-50%);opacity:1}
+  @keyframes b-wiggle{0%{transform:translateY(-22px) rotate(-.6deg)}25%{transform:translateY(-27px) rotate(-2.6deg)}55%{transform:translateY(-20px) rotate(1.8deg)}80%{transform:translateY(-24px) rotate(-1deg)}100%{transform:translateY(-22px) rotate(-.6deg)}}
+  @media(prefers-reduced-motion:reduce){.board:hover{animation:none}.b-fill,.b-fill img{transition:none}}
+
+  /* keep the whole collage inside the first screen */
+  .hero{padding-bottom:clamp(8px,2vw,28px)!important}
+  #work-page footer{margin-top:clamp(8px,2vw,24px)!important}
+  .board:nth-child(1){--l:5%;--t:34px;--w:32%;--r:-2deg}
+  @media(max-width:700px){.board:nth-child(1){--l:-8%;--t:70px;--w:64%}}
+
+  .board:nth-child(1) .board-art{aspect-ratio:2144/1456!important;background:transparent!important}
+  .board:nth-child(1){--w:34%;--t:30px}
+
+  @media(min-width:701px){
+    .board:nth-child(1){--l:2.5%;--w:31%;--t:34px}
+    .board:nth-child(2){--l:33%;--w:30%;--t:24px}
+    .board:nth-child(3){--l:54%;--w:29%;--t:78px}
+    .board:nth-child(4){--l:73%;--w:31%;--t:40px}
+  }
+
+  #work-page footer{order:3!important;margin-top:0!important}
+  #work-page .projects{margin-bottom:0}
+
+  /* flower centred in the free space to the left of the headline */
+  @media(min-width:761px){
+    .hound-logo{--hl:calc((100vw - min(100vw, var(--max-w))) / 2);
+      left:max(calc(8px - var(--hl)), calc((100vw - min(100vw - 2*var(--pad), 900px)) / 4 + 12px - var(--hw) / 2 - var(--hl)))!important}
+  }
 </style>
 </head>
 <body>
 
 <div id="work-page">
 <section class="hero">
-  <svg class="hound-logo" role="img" aria-label="Greyhound head" viewBox="0 0 83 100" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M52.2002 16.7127C54.0428 15.777 56.1676 15.1388 58.0189 15.673C60.2298 16.311 62.6281 17.8951 64.3475 20.079C66.0709 22.268 67.1352 25.0915 66.6052 28.1966C66.4769 28.948 66.3397 29.529 66.1889 29.9646C66.0417 30.3896 65.8654 30.7259 65.6291 30.9356C65.5046 31.0461 65.3599 31.1245 65.1963 31.156C65.0337 31.1873 64.8781 31.1673 64.7389 31.1213C64.4754 31.0341 64.2365 30.8421 64.0321 30.6489C63.8215 30.45 63.6019 30.204 63.3869 29.9658C63.1667 29.7218 62.945 29.4784 62.7133 29.2595C62.2378 28.8103 61.7929 28.5364 61.3486 28.5364C60.7061 28.5364 60.2436 28.4397 59.9607 28.4018C59.8106 28.3817 59.7364 28.3812 59.6915 28.3894C59.6664 28.394 59.65 28.4001 59.6207 28.4318C59.5796 28.4763 59.5194 28.5677 59.4405 28.756C59.3629 28.941 59.2775 29.1933 59.1744 29.5389C58.9675 30.2324 58.7051 31.243 58.298 32.7335C57.0058 37.4645 51.1585 62.0529 48.389 73.7876C48.1478 75.8222 47.524 78.8369 46.4211 81.2987C45.8679 82.5335 45.1816 83.658 44.3394 84.4462C43.4889 85.2421 42.4621 85.7084 41.2646 85.5689C38.7177 85.2721 36.7995 85.4263 34.9526 83.561C34.0436 82.6429 33.1595 81.2516 32.1775 79.1263C31.194 76.9977 30.1005 74.106 28.7833 70.1658C26.1526 62.2971 25.9151 57.3553 24.6965 53.8679C23.4836 50.397 23.561 48.8826 22.9025 46.3216C22.9025 43.8103 20.7343 39.6595 20.3168 36.9267C20.2289 37.1482 20.1371 37.3693 20.0405 37.5851C19.7188 38.303 19.3399 38.9944 18.9261 39.4717C18.5358 39.9217 17.9671 40.3384 17.3254 40.0698C17.0312 39.9466 16.789 39.6985 16.5858 39.3738C16.3811 39.0468 16.1962 38.611 16.0284 38.0602C14.7217 33.7711 13.9898 28.4526 13.7862 26.3268L13.7842 26.3072V26.2877C13.7842 24.3873 14.758 22.9033 15.2927 22.3468C17.3127 19.4721 19.9224 18.4357 22.3582 18.3254C24.6347 18.2223 26.751 18.9264 28.1057 19.6593C28.7726 19.1043 29.8351 18.3879 31.1188 17.8179C32.5542 17.1806 34.2955 16.7133 36.0867 16.8856C39.4387 17.208 45.2157 18.8526 47.8885 19.6945C48.8735 18.8003 50.4489 17.6021 52.2002 16.7127ZM23.7121 46.3216C23.7122 48.1848 24.2444 50.1166 25.4602 53.5959C26.6704 57.059 26.9184 62.0321 29.5502 69.9043C30.8641 73.8344 31.9466 76.6924 32.9112 78.7801C33.8772 80.8709 34.7136 82.1629 35.525 82.9824C37.1188 84.5922 38.6417 84.44 41.3571 84.7564C42.2645 84.8622 43.0663 84.5229 43.7891 83.8465C44.5201 83.1624 45.1521 82.1476 45.6834 80.9617C46.7451 78.5921 47.3548 75.6521 47.5881 73.6666L47.5908 73.643L47.5964 73.6199C50.3613 61.9048 56.2198 37.2677 57.5176 32.5159C57.9201 31.0423 58.1891 30.0085 58.3996 29.303C58.5051 28.9492 58.6001 28.6632 58.6949 28.437C58.7883 28.2141 58.8926 28.0211 59.0285 27.874C59.1763 27.7141 59.3498 27.621 59.5476 27.5849C59.7256 27.5524 59.9077 27.5695 60.0674 27.5909C60.4044 27.6361 60.7769 27.7187 61.3486 27.7187C62.1188 27.7187 62.7619 28.1855 63.2667 28.6625C63.5251 28.9067 63.7668 29.1729 63.9854 29.4152C64.2091 29.6631 64.404 29.8805 64.5855 30.052C64.7731 30.2293 64.9044 30.3152 64.9911 30.3439C65.0269 30.3557 65.0419 30.3532 65.0449 30.3527C65.0474 30.3522 65.0634 30.3488 65.0947 30.3211C65.1715 30.2529 65.2909 30.0797 65.4244 29.6943C65.5542 29.3194 65.6827 28.7886 65.8074 28.058C66.2893 25.2349 65.3299 22.6408 63.7138 20.588C62.0936 18.5301 59.8363 17.0477 57.7967 16.4592C56.2477 16.0122 54.3578 16.5324 52.5639 17.4434C50.786 18.3463 49.1877 19.5896 48.2657 20.4543L48.0929 20.616L47.8684 20.5445C45.3018 19.7259 39.3622 18.0222 36.0101 17.6997C34.4011 17.5449 32.8026 17.9637 31.4449 18.5665C30.0875 19.1692 28.9995 19.9432 28.4235 20.4603L28.2049 20.6563L27.9519 20.5086C26.7231 19.79 24.6332 19.0408 22.3942 19.1423C20.1751 19.2429 17.8003 20.1771 15.9367 22.8435L15.9165 22.8723L15.892 22.897C15.477 23.3163 14.5999 24.6136 14.5938 26.2701C14.7978 28.3836 15.5228 33.6191 16.8024 37.8195C16.9584 38.3316 17.1175 38.6932 17.2701 38.937C17.4241 39.1831 17.5527 39.2797 17.6354 39.3144C17.7476 39.3613 17.9582 39.3463 18.3169 38.9326C18.6519 38.5462 18.9919 37.942 19.3028 37.2481C19.6107 36.5609 19.878 35.8133 20.0764 35.1619L20.8623 35.213C21.2668 37.596 23.7121 43.1751 23.7121 46.3216Z" fill="currentColor"/> <path d="M49.6325 45.5036C49.6325 47.1972 49.0888 48.5701 48.4181 48.5701C47.7474 48.5701 47.2037 47.1972 47.2037 45.5036C47.2037 43.8101 47.7474 42.4372 48.4181 42.4372C49.0888 42.4372 49.6325 43.8101 49.6325 45.5036Z" fill="currentColor"/> <path d="M29.2641 47.5479C29.2641 49.2415 28.7204 50.6143 28.0497 50.6143C27.379 50.6143 26.8353 49.2415 26.8353 47.5479C26.8353 45.8544 27.379 44.4815 28.0497 44.4815C28.7204 44.4815 29.2641 45.8544 29.2641 47.5479Z" fill="currentColor"/> <path d="M45.7637 80.2564C45.7637 83.0789 43.1358 85.3671 39.894 85.3671C36.6523 85.3671 34.0244 83.0789 34.0244 80.2564C34.0244 77.4338 36.6523 75.1457 39.894 75.1457C43.1358 75.1457 45.7637 77.4338 45.7637 80.2564Z" fill="currentColor"/> <use href="#hound-stroke" stroke="currentColor"/> <use href="#hound-stroke" stroke="currentColor" stroke-opacity="0.2"/> <defs> <path id="hound-stroke" d="M51.8729 59.3053L51.0906 59.0953M52.2002 16.7127C54.0428 15.777 56.1676 15.1388 58.0189 15.673C60.2298 16.311 62.6281 17.8951 64.3475 20.079C66.0709 22.268 67.1352 25.0915 66.6052 28.1966C66.4769 28.948 66.3397 29.529 66.1889 29.9646C66.0417 30.3896 65.8654 30.7259 65.6291 30.9356C65.5046 31.0461 65.3599 31.1245 65.1963 31.156C65.0337 31.1873 64.8781 31.1673 64.7389 31.1213C64.4754 31.0341 64.2365 30.8421 64.0321 30.6489C63.8215 30.45 63.6019 30.204 63.3869 29.9658C63.1667 29.7218 62.945 29.4784 62.7133 29.2595C62.2378 28.8103 61.7929 28.5364 61.3486 28.5364C60.7061 28.5364 60.2436 28.4397 59.9607 28.4018C59.8106 28.3817 59.7364 28.3812 59.6915 28.3894C59.6664 28.394 59.65 28.4001 59.6207 28.4318C59.5796 28.4763 59.5194 28.5677 59.4405 28.756C59.3629 28.941 59.2775 29.1933 59.1744 29.5389C58.9675 30.2324 58.7051 31.243 58.298 32.7335C57.0058 37.4645 51.1585 62.0529 48.389 73.7876C48.1478 75.8222 47.524 78.8369 46.4211 81.2987C45.8679 82.5335 45.1816 83.658 44.3394 84.4462C43.4889 85.2421 42.4621 85.7084 41.2646 85.5689C38.7177 85.2721 36.7995 85.4263 34.9526 83.561C34.0436 82.6429 33.1595 81.2516 32.1775 79.1263C31.194 76.9977 30.1005 74.106 28.7833 70.1658C26.1526 62.2971 25.9151 57.3553 24.6965 53.8679C23.4836 50.397 23.561 48.8826 22.9025 46.3216C22.9025 43.8103 20.7343 39.6595 20.3168 36.9267C20.2289 37.1482 20.1371 37.3693 20.0405 37.5851C19.7188 38.303 19.3399 38.9944 18.9261 39.4717C18.5358 39.9217 17.9671 40.3384 17.3254 40.0698C17.0312 39.9466 16.789 39.6985 16.5858 39.3738C16.3811 39.0468 16.1962 38.611 16.0284 38.0602C14.7217 33.7711 13.9898 28.4526 13.7862 26.3268L13.7842 26.3072V26.2877C13.7842 24.3873 14.758 22.9033 15.2927 22.3468C17.3127 19.4721 19.9224 18.4357 22.3582 18.3254C24.6347 18.2223 26.751 18.9264 28.1057 19.6593C28.7726 19.1043 29.8351 18.3879 31.1188 17.8179C32.5542 17.1806 34.2955 16.7133 36.0867 16.8856C39.4387 17.208 45.2157 18.8526 47.8885 19.6945C48.8735 18.8003 50.4489 17.6021 52.2002 16.7127ZM23.7121 46.3216C23.7122 48.1848 24.2444 50.1166 25.4602 53.5959C26.6704 57.059 26.9184 62.0321 29.5502 69.9043C30.8641 73.8344 31.9466 76.6924 32.9112 78.7801C33.8772 80.8709 34.7136 82.1629 35.525 82.9824C37.1188 84.5922 38.6417 84.44 41.3571 84.7564C42.2645 84.8622 43.0663 84.5228 43.7891 83.8465C44.5201 83.1624 45.1521 82.1476 45.6834 80.9617C46.7451 78.5921 47.3548 75.6521 47.5881 73.6666L47.5908 73.643L47.5964 73.6199C50.3613 61.9048 56.2198 37.2677 57.5176 32.5159C57.9201 31.0423 58.1891 30.0085 58.3996 29.303C58.5051 28.9492 58.6001 28.6632 58.6949 28.437C58.7883 28.2141 58.8926 28.0211 59.0285 27.874C59.1763 27.7141 59.3498 27.621 59.5476 27.5849C59.7256 27.5524 59.9077 27.5695 60.0674 27.5909C60.4044 27.6361 60.7769 27.7187 61.3486 27.7187C62.1188 27.7187 62.7619 28.1855 63.2667 28.6625C63.5251 28.9067 63.7668 29.1729 63.9854 29.4152C64.2091 29.6631 64.404 29.8805 64.5855 30.052C64.7731 30.2293 64.9044 30.3152 64.9911 30.3439C65.0269 30.3557 65.0419 30.3532 65.0449 30.3527C65.0474 30.3522 65.0634 30.3488 65.0947 30.3211C65.1715 30.2529 65.2909 30.0797 65.4244 29.6943C65.5542 29.3194 65.6827 28.7886 65.8074 28.058C66.2893 25.2349 65.3299 22.6408 63.7138 20.588C62.0936 18.5301 59.8363 17.0477 57.7967 16.4592C56.2477 16.0122 54.3578 16.5324 52.5639 17.4434C50.786 18.3463 49.1877 19.5896 48.2657 20.4543L48.0929 20.616L47.8684 20.5445C45.3018 19.7259 39.3622 18.0222 36.0101 17.6997C34.4011 17.5449 32.8026 17.9637 31.4449 18.5665C30.0875 19.1692 28.9995 19.9432 28.4235 20.4603L28.2049 20.6563L27.9519 20.5086C26.7231 19.79 24.6332 19.0408 22.3942 19.1423C20.1751 19.2429 17.8003 20.1771 15.9367 22.8435L15.9165 22.8723L15.892 22.897C15.477 23.3163 14.5999 24.6136 14.5938 26.2701C14.7978 28.3836 15.5228 33.6191 16.8024 37.8195C16.9584 38.3316 17.1175 38.6932 17.2701 38.937C17.4241 39.1831 17.5527 39.2797 17.6354 39.3144C17.7476 39.3613 17.9582 39.3463 18.3169 38.9326C18.6519 38.5462 18.9919 37.942 19.3028 37.2481C19.6107 36.5609 19.878 35.8133 20.0764 35.1619L20.8623 35.213C21.2668 37.596 23.7121 43.1751 23.7121 46.3216ZM49.6325 45.5036C49.6325 47.1972 49.0888 48.5701 48.4181 48.5701C47.7474 48.5701 47.2037 47.1972 47.2037 45.5036C47.2037 43.8101 47.7474 42.4372 48.4181 42.4372C49.0888 42.4372 49.6325 43.8101 49.6325 45.5036ZM29.2641 47.5479C29.2641 49.2415 28.7204 50.6143 28.0497 50.6143C27.379 50.6143 26.8353 49.2415 26.8353 47.5479C26.8353 45.8544 27.379 44.4815 28.0497 44.4815C28.7204 44.4815 29.2641 45.8544 29.2641 47.5479ZM45.7637 80.2564C45.7637 83.0789 43.1358 85.3671 39.894 85.3671C36.6523 85.3671 34.0244 83.0789 34.0244 80.2564C34.0244 77.4338 36.6523 75.1457 39.894 75.1457C43.1358 75.1457 45.7637 77.4338 45.7637 80.2564Z"/> </defs> </svg>
+  <svg class="hound-logo" role="img" aria-label="Flower doodle" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><defs><filter id="flor-b" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="5" result="n1"/>
+<feDisplacementMap in="SourceGraphic" in2="n1" scale="4" result="d1"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="2" seed="2" result="n2"/>
+<feDisplacementMap in="d1" in2="n2" scale="2.8"/></filter></defs><g filter="url(#flor-b)"><path d="M77.0 80.7 C81.2 75.4 60.2 49.5 60.7 39.5 C61.2 29.4 72.6 22.3 80.2 20.4 C87.8 18.5 100.9 20.1 106.3 28.1 C111.7 36.1 106.9 65.3 112.7 68.5 C118.6 71.7 132.6 48.8 141.2 47.3 C149.8 45.8 160.4 53.3 164.5 59.7 C168.5 66.2 171.5 79.1 165.4 86.1 C159.3 93.1 127.1 94.9 127.9 102.0 C128.7 109.0 163.8 119.5 170.2 128.4 C176.5 137.2 170.9 149.3 165.9 155.3 C160.9 161.3 149.8 168.1 140.1 164.2 C130.5 160.3 115.2 131.9 108.0 132.0 C100.7 132.2 102.5 158.9 96.6 165.0 C90.6 171.1 78.8 171.3 72.3 168.6 C65.7 166.0 57.0 157.8 57.3 149.1 C57.5 140.4 77.9 121.4 73.7 116.4 C69.6 111.5 41.2 123.1 32.3 119.4 C23.4 115.7 19.6 102.4 20.2 94.4 C20.8 86.4 26.2 73.6 35.7 71.4 C45.2 69.1 72.8 86.0 77.0 80.7Z" fill="none" stroke="#ABABAB" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/><circle cx="100" cy="100" r="14" fill="#ABABAB"/></g><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTplNzhhYTE2Yi01MmRiLTQxYmYtYjkwOS1iNTA5ODUxNDQyNTQAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaKDGQFVbsCdJktthdgFEdtsAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo2YTQxODE2My0zMzRmLTQ0ZDgtYTE1NS00NGUwNjMxMmI3MzJscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNo2biOKUVjmGkyPDLXtZMSUwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggf4PKeifbsCIgwooOe4f26tqZih32pc3ZupbuiBrrZ/ekZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaBYESWxdWZyFPsBrCnPZEaAAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYID7kr0Rse8B8aLlsyB4BQsBmrKOSlWAfbMSyG3gK+Me7ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQWkZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmU3OGFhMTZiLTUyZGItNDFiZi1iOTA5LWI1MDk4NTE0NDI1NC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjg1Y2UzODQ0LTUyMDUtNGE4My04YzY3LTlhMWQ0OTM1MmM5NHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCB/g8p6J9uwIiDCig57h/bq2pmKHfalzdm6lu6IGutn96JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggwXMCMGP4IQUVBffBNngUMdssTwr8NsPiV6Y5VPY0koWiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggh7j4C3EYmmnVKUS7S6b8Cq51vdpv8n1+4cauMF6ZuNh0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQKQAskjT5EyQZ7xCNB44EH3qgP9MMLf56lFaQiXjz7kiFHIerOU0wOiKdT09DtessKKTdQ+mAU0Ssk/k7TlOXRg=</c2pa:manifest></metadata></svg>
   <h1><a class="hand-btn" href="#" onclick="showAbout(event)">
       <svg viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M236 88 C186 98 84 98 40 74 C6 54 22 22 88 13 C170 2 262 8 288 30 C305 46 292 70 262 84"/></svg>
       <span>Carlota</span>
@@ -262,45 +384,18 @@
 </section>
 
 <section class="projects">
-
-  <!-- Typeform -->
-  <a href="typeform.html" class="card">
-    <div class="card-thumb">
-      <img src="idx_1.jpg" alt="Typeform Redesign" />
-    </div>
-    <div class="card-label">Typeform Redesign</div>
-    <div class="card-title">21-minute workflows now take 4.</div>
+  <a href="typeform.html" class="card board" aria-label="Typeform Redesign">
+    <div class="board-art"><img src="c-tf1.webp" alt="Typeform Redesign" loading="lazy"><span class="b-fill" style="--c:#F96DD9"><img src="thumb-t-1.png" alt=""></span></div>
   </a>
-
-  <!-- Pitch -->
-  <a href="pitch.html" class="card">
-    <div class="card-thumb">
-      <img src="idx_2.jpg" alt="Growth Loops at Pitch" />
-    </div>
-    <div class="card-label">Growth Loops at Pitch</div>
-    <div class="card-title">Growing Pitch to 1M teams.</div>
+  <a href="pitch.html" class="card board" aria-label="Growth Loops at Pitch">
+    <div class="board-art"><img src="c-pt1.jpg" alt="Growth Loops at Pitch" loading="lazy"><span class="b-fill" style="--c:#B3B3B3"><img src="thumb-t-2.png" alt=""></span></div>
   </a>
-
-  <!-- Remote -->
-  <a href="remote.html" class="card">
-    <div class="card-thumb">
-      <img src="idx_3.jpg" alt="Automation at Remote" />
-    </div>
-    <div class="card-label">Automation at Remote</div>
-    <div class="card-title">Error-prone HR processes into automated workflows.</div>
+  <a href="remote.html" class="card board" aria-label="Automation at Remote">
+    <div class="board-art"><img src="c-rm1.jpg" alt="Automation at Remote" loading="lazy"><span class="b-fill" style="--c:#F96DD9"><img src="thumb-t-3.png" alt=""></span></div>
   </a>
-
-  <!-- Neuraltrust -->
-  <a href="neuraltrust.html" class="card">
-    <div class="card-thumb thumb-neuraltrust">
-      <div class="thumb-inner">
-        <svg class="logo-neuraltrust" role="img" aria-label="Neuraltrust" viewBox="0 0 86 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M50.4451 38.0126C49.8124 38.9367 48.8627 39.0486 48.5018 39.0544C48.1362 39.0358 47.1663 38.9868 46.4992 38.0615L36.9276 24.8099L31.7982 32.118L39.5737 42.8816C41.6119 45.703 44.931 47.387 48.4543 47.387L48.592 47.3858C52.1688 47.3415 55.4796 45.5969 57.4454 42.7242L85.8337 2.84583H75.4763L50.4451 38.0126Z" fill="white"/><path d="M36.9936 8.33254C37.3093 8.29058 38.2733 8.39081 38.9487 9.32661L48.3351 22.3219L53.4634 15.0149L45.8731 4.50657C43.8348 1.68517 40.5145 1.52588e-05 36.9924 1.52588e-05L36.8535 0.00118056C33.2768 0.0466307 29.96 1.8017 27.9823 4.69187L0.299149 44.2335L0 44.66H10.3016L35.004 9.3744C35.6379 8.44791 36.584 8.33836 36.9936 8.33254Z" fill="white"/></svg>
-      </div>
-    </div>
-    <div class="card-label">Design at Neuraltrust</div>
-    <div class="card-title">A new brand, four products, one design system.</div>
+  <a href="neuraltrust.html" class="card board" aria-label="Design at Neuraltrust">
+    <div class="board-art"><img src="c-nt1.jpg" alt="Design at Neuraltrust" loading="lazy"><span class="b-fill" style="--c:#B3B3B3"><img src="thumb-t-4.png" alt=""></span></div>
   </a>
-
 </section>
 
 <footer>
