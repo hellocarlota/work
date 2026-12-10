@@ -578,6 +578,16 @@
   @media(min-width:761px) and (max-width:1250px){.about-left{padding-left:calc(var(--hw,134px) * .5 + 44px)}}
   @media(max-width:760px){.about-arrow{position:static;width:96px;margin:0 0 20px}}
   @media(prefers-reduced-motion:reduce){.about-arrow{transition:none}}
+
+  /* mobile: 2x2 staggered pile, cut at the bottom */
+  @media(max-width:700px){
+    .projects{height:400px!important}
+    .board{top:var(--t)}
+    .board:nth-child(1){--l:-6%;--t:30px;--w:60%;--r:-3deg;--z:1}
+    .board:nth-child(2){--l:46%;--t:78px;--w:58%;--r:3deg;--z:2}
+    .board:nth-child(3){--l:-4%;--t:200px;--w:56%;--r:2deg;--z:3}
+    .board:nth-child(4){--l:44%;--t:240px;--w:62%;--r:-3deg;--z:4}
+  }
 </style>
 
 <!-- crayon texture for the hand-drawn circle -->
