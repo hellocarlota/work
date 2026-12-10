@@ -551,6 +551,10 @@
     .about-top { grid-template-columns: 1fr; }
     .about-photos { grid-template-columns: 1fr; }
   }
+
+  /* no card movement on hover; collage cut off more at the bottom */
+  .board{top:calc(var(--t) + clamp(28px,4vw,60px))}
+  @media(hover:hover){.board:hover{transform:rotate(var(--r))!important;animation:none!important}}
 </style>
 
 <!-- crayon texture for the hand-drawn circle -->
