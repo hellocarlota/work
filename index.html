@@ -366,6 +366,13 @@
     .hound-logo{--hl:calc((100vw - min(100vw, var(--max-w))) / 2);
       left:max(calc(8px - var(--hl)), calc((100vw - min(100vw - 2*var(--pad), 900px)) / 4 + 12px - var(--hw) / 2 - var(--hl)))!important}
   }
+
+  /* subtler hover */
+  .b-fill img{transform:translate(-50%,-50%) scale(.6) rotate(-8deg);transition:transform .45s cubic-bezier(.3,1.25,.5,1) .15s,opacity .2s .15s}
+  @media(hover:hover){
+    .board:hover{transform:translateY(-8px) rotate(var(--r));animation:b-wiggle .6s ease .15s both}
+  }
+  @keyframes b-wiggle{0%{transform:translateY(-8px) rotate(var(--r))}40%{transform:translateY(-10px) rotate(calc(var(--r) + .7deg))}100%{transform:translateY(-8px) rotate(var(--r))}}
 </style>
 </head>
 <body>
@@ -385,16 +392,16 @@
 
 <section class="projects">
   <a href="typeform.html" class="card board" aria-label="Typeform Redesign">
-    <div class="board-art"><img src="c-tf1.webp" alt="Typeform Redesign" loading="lazy"><span class="b-fill" style="--c:#F96DD9"><img src="thumb-t-1.png" alt=""></span></div>
+    <div class="board-art"><img src="c-tf1.webp" alt="Typeform Redesign" loading="lazy"><span class="b-fill" style="--c:#FF6FB5"><img src="thumb-t-1.png" alt=""></span></div>
   </a>
   <a href="pitch.html" class="card board" aria-label="Growth Loops at Pitch">
-    <div class="board-art"><img src="c-pt1.jpg" alt="Growth Loops at Pitch" loading="lazy"><span class="b-fill" style="--c:#B3B3B3"><img src="thumb-t-2.png" alt=""></span></div>
+    <div class="board-art"><img src="c-pt1.jpg" alt="Growth Loops at Pitch" loading="lazy"><span class="b-fill" style="--c:#C6FF3D"><img src="thumb-t-2.png" alt=""></span></div>
   </a>
   <a href="remote.html" class="card board" aria-label="Automation at Remote">
-    <div class="board-art"><img src="c-rm1.jpg" alt="Automation at Remote" loading="lazy"><span class="b-fill" style="--c:#F96DD9"><img src="thumb-t-3.png" alt=""></span></div>
+    <div class="board-art"><img src="c-rm1.jpg" alt="Automation at Remote" loading="lazy"><span class="b-fill" style="--c:#4DE3FF"><img src="thumb-t-3.png" alt=""></span></div>
   </a>
   <a href="neuraltrust.html" class="card board" aria-label="Design at Neuraltrust">
-    <div class="board-art"><img src="c-nt1.jpg" alt="Design at Neuraltrust" loading="lazy"><span class="b-fill" style="--c:#B3B3B3"><img src="thumb-t-4.png" alt=""></span></div>
+    <div class="board-art"><img src="c-nt1.jpg" alt="Design at Neuraltrust" loading="lazy"><span class="b-fill" style="--c:#B98CFF"><img src="thumb-t-4.png" alt=""></span></div>
   </a>
 </section>
 
